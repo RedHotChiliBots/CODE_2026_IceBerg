@@ -17,7 +17,7 @@ import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.ModuleConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.Chassis;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -34,7 +34,7 @@ import java.util.List;
  */
 public class RobotContainer {
   // The robot's subsystems
-  private final DriveSubsystem m_robotDrive = new DriveSubsystem();
+  private final Chassis m_robotDrive = new Chassis();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
@@ -58,6 +58,7 @@ public class RobotContainer {
                     m_driverController.getLeftX() * DriveConstants.kMaxSpeedMetersPerSecond,
                     m_driverController.getRightX()
                         * ModuleConstants.kMaxModuleAngularSpeedRadiansPerSecond,
+                    false, 
                     false),
             m_robotDrive));
   }
@@ -116,8 +117,8 @@ public class RobotContainer {
     // Reset odometry to the initial pose of the trajectory, run path following
     // command, then stop at the end.
     return Commands.sequence(
-        new InstantCommand(() -> m_robotDrive.resetOdometry(exampleTrajectory.getInitialPose())),
+//        new InstantCommand(() -> m_robotDrive.resetOdometry(exampleTrajectory.getInitialPose())),
         swerveControllerCommand,
-        new InstantCommand(() -> m_robotDrive.drive(0, 0, 0, false)));
+        new InstantCommand(() -> m_robotDrive.drive(0, 0, 0, false, false)));
   }
 }
