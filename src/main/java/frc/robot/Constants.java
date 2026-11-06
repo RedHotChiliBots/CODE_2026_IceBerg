@@ -98,8 +98,8 @@ public final class Constants {
   public static final class ChassisConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = Units.feetToMeters(19.3 * 5.0);
-    public static final double kMaxAngularSpeed = 12 * Math.PI; // radians per second
+    public static final double kMaxSpeedMetersPerSecond = Units.feetToMeters(7.0);      //(19.3 * 5.0);
+    public static final double kMaxAngularSpeed = Math.PI;      //12 * Math.PI; // radians per second
 
     public static final double kDirectionSlewRate = 1.2; // radians per second
     public static final double kMagnitudeSlewRate = 1.8; // percent per second (1 = 100%)
@@ -107,6 +107,7 @@ public final class Constants {
 
     public static final double kDriveGearRatio = 1.0;
     public static final double kSteerGearRatio = 1.0;
+
 
     public static final double kTrackWidth = Units.inchesToMeters(25.75);
     // Distance between centers of right and left wheels on robot
